@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            product catalogue
+        </title>
+        <style>
+            *{
+                padding: 0;
+                margin: 0;
+            }
+            body{
+                text-align: center;
+                font-family: 'Courier New', Courier, monospace;
+                background-color:aquamarine ;
+            }
+            
+            .product{
+                display: inline-block;
+                border: 9px;
+                padding: 20px;
+                margin: 10px;
+            }
+
+            input,select{
+                padding: 10px;
+                margin: 10px;
+            }
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <h2>products</h2>
+        </header>
+        <input type="test" id="search" placeholder="search products">
+        <select id="category">
+            <option value="All category">All category</option>
+            <option value="fiction">fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+        </select>
+        
+            <div id="products"></div>
+        <script >
+            let products=[
+                {name:"wooflove",price:"200",category:"fiction"},
+                {name:"how long can you go",price:"300",category:"fiction"},
+                {name:"how to lose a guy",price:"600",category:"Non-fiction"},
+                {name:"10 reasons to hate you",price:"600",category:"Non-fiction"}
+            ];
+            
+            
+            function displayproducts(){
+                let search=document.getElementById("search").Value.toLowerCase();
+                let category=document.getElementById("category").Value;
+
+                let result=products.filter(p => {
+                    p.name.toLowerCase().includes(search) && 
+                    (category == "All category") || (p.category == category)
+                });
+                
+                
+                let output="";
+                
+                result.forEach(p =>
+                    output += ` 
+                    <div class="product">
+                        <div "p{name}"> </div>
+                        <div price:Rs"p{price}"></div>
+                        <div category:"p{category}"></div>
+                    </div> 
+                    
+                    ` 
+                );
+            
+            document.getElementById("products").innerHTML=output;
+            
+            }
+            
+            document.getElementById("search").addEventListener("input",displayproducts);
+            document.getElementById("category").addEventListener("change",displayproducts);
+            
+            displayproducts();
+
+        </script>
+    </body>
+</html>
